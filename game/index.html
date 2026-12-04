@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Words — Feed the Fire</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="game">
+  <header>
+    <div class="brand">
+      <span class="brand-mark">EW</span>
+      <div>
+        <h1>EMBER WORDS</h1>
+        <p id="rackname">A word game by the campfire</p>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="hud-box"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="hud-box"><label>WORDS</label><strong id="foundcount">0</strong></div>
+      <div class="hud-box wide"><label id="timelabel">100s of fire left</label>
+        <div id="timebar"><div id="timebar-fill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="fire-panel">
+      <div id="firebox"></div>
+      <p id="message" class="msg info"></p>
+      <p id="goal"></p>
+    </section>
+
+    <section id="play-panel">
+      <div id="wordslots"></div>
+      <div id="tiles"></div>
+      <div class="controls">
+        <button id="btn-submit" class="primary">Feed the fire ⏎</button>
+        <button id="btn-shuffle">Shuffle</button>
+        <button id="btn-clear">Clear ⌫</button>
+        <button id="btn-hint">Hint −25</button>
+      </div>
+      <h2>Words fed to the fire</h2>
+      <div id="foundlist"></div>
+      <div id="intel">
+        <div><label>WORDS HIDING IN THIS RACK</label><strong id="intel-hiding">–</strong></div>
+        <div><label>BONFIRES LIT</label><strong id="intel-bonfires">0</strong></div>
+        <div><label>BEST WORD</label><strong id="intel-best">—</strong></div>
+        <div><label>LONGEST HIDING</label><strong id="intel-longest">7 letters</strong></div>
+      </div>
+      <p class="keys">Keyboard: type letters · Enter = feed · Backspace = undo · Esc = clear · M = mute</p>
+    </section>
+  </main>
+
+  <div id="title-screen" class="overlay show">
+    <div class="card">
+      <p class="kicker">A CAMPFIRE WORD GAME</p>
+      <h2>EMBER WORDS</h2>
+      <p class="tagline">The fire is the clock. Feed it words before it dies.</p>
+      <div class="howto">
+        <div><strong>1 · SPELL</strong><span>Type or tap the 7 log tiles to build a word of 3+ letters.</span></div>
+        <div><strong>2 · FEED</strong><span>Enter feeds the word to the fire: points, and a little time back.</span></div>
+        <div><strong>3 · BONFIRE</strong><span>Use all 7 tiles in one word for a BONFIRE: +200 points and +8 seconds.</span></div>
+        <div><strong>4 · FRESH LOGS</strong><span>Find 6 words on a rack and new logs roll in. When the fire dies, the game ends.</span></div>
+      </div>
+      <button id="btn-start" class="primary big">Light the fire</button>
+      <p class="keys">Enter also starts · sound on, M mutes</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay">
+    <div class="card">
+      <p class="kicker">THE FIRE HAS GONE OUT</p>
+      <h2 id="end-rank">First Spark</h2>
+      <p class="endscore"><span id="end-score">0</span> points</p>
+      <p class="endstats">Words fed: <strong id="end-words">0</strong> · Best word: <strong id="end-best">—</strong></p>
+      <div id="end-list"></div>
+      <button id="btn-again" class="primary big">Play again (R)</button>
+    </div>
+  </div>
+
+  <p id="status" class="sr"></p>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
