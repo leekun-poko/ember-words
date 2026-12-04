@@ -8,6 +8,29 @@
 </head>
 <body>
 <div id="game">
+  <div id="scenery" aria-hidden="true">
+    <svg viewBox="0 0 1280 220" preserveAspectRatio="none">
+      <rect x="0" y="196" width="1280" height="24" fill="#04141a"/>
+      <g fill="#04141a">
+        <g id="pine">
+          <path d="M0 -118 L20 -66 L10 -66 L30 -18 L13 -18 L34 22 L-34 22 L-13 -18 L-30 -18 L-10 -66 L-20 -66 Z"/>
+          <rect x="-4" y="22" width="8" height="14"/>
+        </g>
+        <use href="#pine" transform="translate(52,182)"/>
+        <use href="#pine" transform="translate(150,190) scale(0.78)"/>
+        <use href="#pine" transform="translate(238,178) scale(1.12)"/>
+        <use href="#pine" transform="translate(1052,184)"/>
+        <use href="#pine" transform="translate(1146,190) scale(0.8)"/>
+        <use href="#pine" transform="translate(1236,176) scale(1.15)"/>
+      </g>
+      <g fill="#ffd9a0">
+        <circle cx="180" cy="26" r="2.2" opacity="0.8"/><circle cx="420" cy="14" r="1.6" opacity="0.6"/>
+        <circle cx="690" cy="30" r="2" opacity="0.7"/><circle cx="940" cy="16" r="1.5" opacity="0.55"/>
+        <circle cx="1120" cy="34" r="2.1" opacity="0.75"/><circle cx="60" cy="52" r="1.4" opacity="0.5"/>
+        <circle cx="560" cy="48" r="1.3" opacity="0.45"/><circle cx="830" cy="52" r="1.4" opacity="0.5"/>
+      </g>
+    </svg>
+  </div>
   <header>
     <div class="brand">
       <span class="brand-mark">EW</span>
