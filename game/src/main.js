@@ -7,8 +7,18 @@ import {
 } from './game.js';
 import { render } from './render.js';
 import { sfx } from './audio.js';
+import { createFire } from './fire.js';
+import { ROUND_SECONDS } from './game.js';
 
 const state = newGame();
+
+// The canvas fire: full and calm on the title, burning with the clock
+// in play, embers and smoke when it is out.
+const fire = createFire(document.getElementById('fireCanvas'), () => {
+  if (state.phase === 'title') return 0.85;
+  if (state.phase === 'end') return 0;
+  return Math.max(0, state.timeLeft / ROUND_SECONDS);
+});
 let lastTs = null;
 let lastWholeSecond = null;
 
@@ -36,7 +46,7 @@ function loop(ts) {
 function doSubmit() {
   const r = submitWord(state);
   if (r === 'good') sfx.good(state.lastWord.length);
-  else if (r === 'bonfire') sfx.bonfire();
+  else if (r === 'bonfire') { sfx.bonfire(); fire.flare(); }
   else if (r === 'bad') sfx.bad();
   render(state);
 }
@@ -118,6 +128,7 @@ function stage(name) {
       state.displayOrder = null;
       state.message = 'BONFIRE! PLASTER uses every log — +200 and +8s of fire! Fresh logs roll in!';
       state.messageKind = 'bonfire';
+      fire.flare();
     } else {
       state.phase = 'end';
       state.timeLeft = 0;
